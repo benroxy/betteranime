@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roxy Hub | Anime Versus</title>
+    <style>
+        :root {
+            --primary-color: #ff0055; /* Neon Pembe/Kırmızı */
+            --secondary-color: #00d4ff; /* Neon Mavi */
+            --bg-color: #0a0a0c;
+            --card-bg: #16161d;
+            --text-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Arka Plan Efekti */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1b1b2f 0%, #0a0a0c 100%);
+            z-index: -1;
+        }
+
+        header {
+            margin-top: 50px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--secondary-color);
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--secondary-color);
+        }
+
+        /* Versus Alanı */
+        .vs-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .anime-card {
+            background: var(--card-bg);
+            width: 300px;
+            height: 450px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.4);
+        }
+
+        /* Kart İçeriği */
+        .anime-card img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.4s;
+        }
+
+        .anime-card:hover img {
+            opacity: 1;
+        }
+
+        .info {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .info h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        /* VS Yazısı */
+        .vs-divider {
+            font-size: 5rem;
+            font-style: italic;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 20px var(--secondary-color);
+            user-select: none;
+        }
+
+        /* Seçim Butonları */
+        .vote-btn {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .vote-btn:hover {
+            background: var(--secondary-color);
+            color: #000;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ROXY VERDICT</h1>
+        <div class="subtitle">HANGİSİ DAHA GOAT?</div>
+    </header>
+
+    <main class="vs-container">
+        <div class="anime-card" onclick="vote('left')">
+            <img src="https://via.placeholder.com/300x450/222/fff?text=Anime+A" alt="Anime A">
+            <div class="info">
+                <h2>Jujutsu Kaisen</h2>
+                <button class="vote-btn">BU DAHA İYİ</button>
+            </div>
+        </div>
+
+        <div class="vs-divider">VS</div>
+
+        <div class="anime-card" onclick="vote('right')">
+            <img src="https://via.placeholder.com/300x450/222/fff?text=Anime+B" alt="Anime B">
+            <div class="info">
+                <h2>Demon Slayer</h2>
+                <button class="vote-btn" style="border-color: var(--primary-color); color: var(--primary-color);">BU DAHA İYİ</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        ROXY HUB PROJECTS © 2026 | ASOSYAL GELİŞTİRİCİ MODU AKTİF
+    </footer>
+
+    <script>
+        function vote(side) {
+            if(side === 'left') {
+                alert("Doğru seçim! Zevkli adamsın.");
+            } else {
+                alert("Zevkler tartışılır ama... Emin misin?");
+            }
+            // Burada gelecekte veritabanına veri gönderme (fetch) yapabilirsin.
+        }
+    </script>
+</body>
+</html>
